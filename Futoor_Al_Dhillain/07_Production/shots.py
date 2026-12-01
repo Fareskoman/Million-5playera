@@ -1,14 +1,13 @@
 # -*- coding: utf-8 -*-
-"""Single source of truth for "Futoor Al Dhillain" (فطور الظلّين).
-16:9 · 1920x1080 · 24 fps · 00:00-01:42 = 102 s = 2448 frames.
-Every other production file (shot list, dialogue sheet, SRT, EDL, prompts,
-preview animatic) is generated from this module by build.py.
+"""Single source of truth for "Futoor Al Dhillain" (فطور الظلّين) — v2 (approved concept).
+Theme: «أوّل كان زمان… الحين حديث» — shadow-theatre comedy, the product drives every choice.
+16:9 · 1920x1080 · 24 fps · 00:00-01:48 = 108 s = 2592 frames.
+Every other production file is generated from this module by build.py / runway_make.py.
 """
 
 FPS = 24
-DURATION = 102  # seconds
+DURATION = 108
 
-# ------------------------------------------------------------------ references
 REFS = {
     "IMG_1708": ("IMG_1708_Fatfoot.png", "فَتْفوت — همستر ذهبي، بطن كريمي، قبعة شيف، منديل أحمر + مريول قمحي قصير برباط جانبي"),
     "IMG_1709": ("IMG_1709_Dana.png", "دانة — حجاب وردي غباري، فستان أخضر هادئ، مريول بيج بأثر دقيق"),
@@ -16,13 +15,15 @@ REFS = {
     "IMG_1711": ("IMG_1711_Uncle_Hashem.png", "عمّ هاشم — ثوب أبيض، لحية رمادية، شماغ أحمر، عقال أسود، دلة وفناجين"),
     "IMG_1705": ("IMG_1705_Home_Flour_Packs.png", "العبوات المنزلية الثلاث: بُر · فاخر · المعجنات (من يسار المشاهد)"),
     "IMG_1704": ("IMG_1704_Company_Range.png", "تشكيلة الشركة — مرجع ثانوي فقط؛ لا أعلاف ولا أكياس تجارية في الموقع"),
+    "SET_A2": ("../01_Storyboard/panels/A2_S1_Rolling_Pin_Fall.png", "مرجع ديكور المخبز: الرف، المصباح، البلاط، الفرن"),
+    "SET_A1": ("../01_Storyboard/panels/A1_S2_Window_Hashem.png", "مرجع ديكور شباك التقديم والمقهى"),
 }
 
 CHARACTERS = [
-    {"name": "فَتْفوت", "en": "Fatfoot", "ref": "IMG_1708", "role": "شيف همستر، فنان معتز بهيبته",
+    {"name": "فَتْفوت", "en": "Fatfoot", "ref": "IMG_1708", "role": "شيف همستر «حديث»، فنان معتز بهيبته، يمثّل بظله",
      "voice": "ممثل رجل بطبقة أعلى قليلًا وطبيعية — ممنوع رفع الطبقة آليًا",
      "lock": "قبعة شيف بيضاء · منديل أحمر معقود · مريول قمحي قصير جدًا برباط جانبي · عيون بنية كبيرة · شوارب تهتز مع الحركة"},
-    {"name": "دانة", "en": "Dana", "ref": "IMG_1709", "role": "خبّازة سعودية، صاحبة حرفة وتحب اللعب",
+    {"name": "دانة", "en": "Dana", "ref": "IMG_1709", "role": "خبّازة سعودية تبدأ بأدوات جدّتها وتنتهي صاحبة قرار «حديث»",
      "voice": "امرأة شابة، لهجة حجازية خفيفة، ضحكة طبيعية",
      "lock": "حجاب وردي غباري · فستان أخضر هادئ (كمّ أخضر مميِّز في لقطات الظل) · مريول بيج بأثر دقيق · اليمنى تعمل واليسرى تثبّت الوعاء"},
     {"name": "عمّ هاشم", "en": "Uncle Hashem", "ref": "IMG_1711", "role": "صاحب المقهى، يتذوّق قبل الكلام",
@@ -37,152 +38,199 @@ CHARACTERS = [
 
 FLOURS = {"بر": "دقيق بُر", "معجنات": "دقيق المعجنات", "فاخر": "دقيق فاخر", "الثلاثة": "الثلاثة", "—": "—"}
 
-# ------------------------------------------------------------------ shots
-# cam = (cx, cy, width) in panel pixels (panels are 834x469, 16:9); start -> end
+# ---------------------------------------------------------------- shared look (English, for generators)
+LOOK = ("Stylized 3D animated family feature, soft rounded forms, groomed fur, painted fabrics, warm cinematic light. "
+        "A small Jeddah bakery joined to a cafe by a carved wooden serving hatch: wooden worktable dusted with flour, "
+        "matte ivory square-tiled wall, stone bread oven on the right, carved wooden roshan window on the left. High on the "
+        "wall a narrow wooden shelf holds an old metal desk lamp at its right end; the lamp throws one crisp shadow on the tiles.")
+DANA = "Dana, a young Saudi baker in a dusty-pink hijab, light sage-green long dress and beige flour-dusted apron"
+FAT = ("Fatfoot, a tiny chubby golden hamster chef with cream belly, white chef hat, red knotted neckerchief and a very "
+       "short wheat-coloured apron")
+HASH = "Uncle Hashem, a warm cafe owner in his fifties with grey beard, white thobe, red-white shemagh and black agal"
+UML = "Um Lin, a neighbourhood woman in her forties in a black embroidered abaya and dark shawl with beige flowers"
+PACKS = ("the three Modern Mills home flour packs exactly as in the reference: white paper bags with gold wheat logo, "
+         "left to right Brown (brown panel), Superior (blue panel), Pastry (terracotta panel)")
+
 S = []
 def shot(**k): S.append(k)
 
-shot(id="1.1", scene=1, title="الشقلبة", start=0, end=5, place="مخبز دانة — قبل فتح المقهى",
-     chars=["دانة", "ظل فتفوت"], flour="—", refs=["IMG_1709", "IMG_1708"],
-     lens="متوسطة 50mm — مستوى كتف دانة", light="فجر أزرق من الشباك + مصباح الرف خارج الكادر",
-     action="كفّا الشيف العملاق في الظل تمرّان فوق خط البلاط، وذراعا دانة تجاريانهما، ثم تصير الحركة مبالغًا فيها فجأة. مصدر الظل خارج الكادر.",
+# ============================================================ SCENE 1 — الشقلبة
+shot(id="1.1", scene=1, title="الشقلبة", start=0, end=5, place="مخبز دانة — فجر",
+     chars=["دانة", "ظل فتفوت"], flour="—", refs=["IMG_1709", "IMG_1708", "SET_A2"],
+     lens="متوسطة 50mm — مستوى كتف دانة", light="فجر أزرق + شعاع المصباح خارج الكادر",
+     action="ظل شيف ضخم بقبعة طويلة يفرد العجين على البلاط، ودانة تقلّده حركة بحركة. فجأة الظل يتشقلب فوق النشّابة؛ دانة تتوقف وتقاطع ذراعيها.",
      sfx="خشب يدور على خشب", panel="A2_S1_Rolling_Pin_Fall", cam=((640, 120, 380), (560, 170, 560)),
-     prompt="Medium shot at Dana's shoulder height in a warm Jeddah bakery before dawn. On a matte ivory tiled wall, a giant shadow of a chef rolls dough with a rolling pin; Dana (dusty-pink hijab, calm green dress, flour-dusted beige apron) mirrors the shadow's arm moves with her own full-size rolling pin. The shadow's motion becomes suddenly exaggerated — it starts a somersault over the pin. The light source stays off-frame. Blue dawn light from the window, soft warm interior fill on faces.")
-shot(id="1.2", scene=1, title="الشقلبة", start=5, end=10, place="مخبز دانة — رف فتفوت",
-     chars=["فتفوت", "دانة"], flour="—", refs=["IMG_1708", "IMG_1709"],
-     lens="قطع مطابق من دوران النشّابة إلى محورها الصغير — زاوية من مستوى الرف", light="مصباح مكتب معدني قديم بعاكس",
-     action="نكشف فتفوت على رفّه أمام المصباح، عالقًا من مريوله بنشّابة مصغّرة ورجلاه في الهواء. يسوّي قبعته وهو ما يزال معلّقًا. تضع دانة نشّابتها وتضحك.",
-     sfx="خبطة صغيرة جدًا مقارنة بحجم الظل، ثم ضحكة دانة", panel="A2_S1_Rolling_Pin_Fall", cam=((660, 260, 360), (417, 234, 834)),
-     prompt="Match cut from the spinning shadow rolling pin to its tiny real axis: shelf-level reveal of Fatfoot, a golden hamster chef (white chef hat, red knotted neckerchief, very short wheat-coloured apron with side tie) hanging by his apron tie from a miniature rolling pin in front of an old metal desk lamp, feet in the air. Still dangling, he straightens his hat with dignity, whiskers trembling. Behind him Dana sets her rolling pin down and laughs, hand over mouth. Tiny thud sound.")
-shot(id="2.1", scene=2, title="خانة واحدة", start=10, end=16, place="شباك يصل المخبز بالمقهى",
-     chars=["عمّ هاشم", "دانة"], flour="—", refs=["IMG_1711", "IMG_1709"],
-     lens="لقطة ثنائية عبر الشباك 35mm", light="ضوء الفجر يمر على خشب الروشان خلف المقهى",
-     action="يفتح عمّ هاشم شباك التقديم، يضع فنجانه ذا القاعدة المنقوشة على الحافة، ويقلب لوحة الطباشير نحو دانة: تحت «فطور اليوم» خانة واحدة فارغة.",
-     sfx="صرير الشباك · طقّة الفنجان على الخشب (يمين الكادر)", panel="A1_S2_Window_Hashem", cam=((300, 200, 600), (417, 234, 834)),
-     prompt="Two-shot through a wooden serving hatch between a bakery and a Jeddah café. Uncle Hashem (white thobe, grey beard, red shemagh, black agal) opens the hatch, sets a small coffee cup with a raised geometric base on the sill (screen right) and turns a small chalkboard toward Dana. Board shows a title and one empty slot. Dawn light grazes carved roshan woodwork behind the café. Brass dallah on the counter.")
-shot(id="2.2", scene=2, title="خانة واحدة", start=16, end=22, place="طاولة دانة",
-     chars=["دانة", "عمّ هاشم"], flour="الثلاثة", refs=["IMG_1709", "IMG_1705"],
-     lens="متوسطة — تتبع نظرة دانة", light="فجر يتحول إلى ضوء عسلي خفيف",
-     action="عين دانة تمر على دقيق بُر ثم دقيق المعجنات ثم دقيق فاخر (واجهات IMG_1705). تسحب صحن تذوّق طويلًا فارغًا على الخشب إلى الشباك. يتركه هاشم منتظرًا.",
-     sfx="انزلاق الصحن على الخشب · وقع الطبشور في حامله", panel="A1_S2_Window_Hashem", cam=((500, 200, 420), (380, 300, 500)),
-     prompt="Dana's eyeline leads across three Modern Mills home flour packs standing on her wooden table — brown-panel 'Brown', blue-panel 'Superior', terracotta-panel 'Pastry' (exact front design from the reference, no invented lettering). She slides a long, empty speckled serving plate across the wood toward the hatch. Hashem leaves it waiting on the sill.")
-shot(id="3.1", scene=3, title="قرص البُر", start=22, end=27, place="طاولة العجن أسفل رف فتفوت",
+     key=f"{LOOK} Pale blue dawn. Medium shot at shoulder height: {DANA} stands at the worktable on the left rolling dough, facing the tiled wall where a huge shadow of a chef in a tall chef hat rolls dough with a long rolling pin. The lamp is out of frame. No text.",
+     prompt="The giant chef shadow on the tiles rolls dough; Dana copies each stroke with her rolling pin. Suddenly the shadow flips into a full somersault over its rolling pin. Dana stops mid-move, crosses her arms and raises an eyebrow. Locked-off camera. Dana says in light Saudi Hijazi Arabic, amused: \"حتى هذي أسوّيها؟\" Sound: wood rolling on wood, soft playful oud.")
+shot(id="1.2", scene=1, title="الشقلبة", start=5, end=10, place="رف فتفوت",
+     chars=["فتفوت", "دانة"], flour="—", refs=["IMG_1708", "SET_A2"],
+     lens="مستوى الرف — دفع بطيء", light="مصباح الرف الدافئ",
+     action="نكشف فتفوت الصغير معلّقًا من رباط مريوله بنشّابة مصغّرة أمام المصباح، رجلاه في الهواء. يعدّل قبعته بكبرياء وهو معلّق.",
+     sfx="خبطة صغيرة جدًا · ضحكة دانة", panel="A2_S1_Rolling_Pin_Fall", cam=((660, 260, 360), (417, 234, 834)),
+     key=f"{LOOK} Shelf-level medium close-up: {FAT} dangles in the air, his apron tie snagged on a miniature rolling pin lying across the shelf edge, feet kicking, right in front of the glowing old desk lamp; his big shadow on the tiles behind. No text.",
+     prompt="Slow push-in. The tiny hamster chef dangles from his apron tie, little feet kicking; with great dignity he straightens his chef hat while still hanging, then unhooks himself and lands on the shelf with a tiny bump. He says proudly in Arabic, a slightly high natural male voice: \"هذي شقلبة… حديثة!\" Off-screen a young woman laughs. Sound: tiny bump, playful oud pluck.")
+
+# ============================================================ SCENE 2 — العلبة الفاضية
+shot(id="2.1", scene=2, title="العلبة الفاضية", start=10, end=16, place="شباك المقهى",
+     chars=["عمّ هاشم", "دانة"], flour="—", refs=["IMG_1711", "IMG_1709", "SET_A1"],
+     lens="ثنائية عبر الشباك 35mm", light="فجر على خشب الروشان",
+     action="هاشم يفتح الشباك، يضع فنجانه ذا القاعدة الهندسية على الحافة (يمين)، ويقلب لوح الطباشير: عنوان وخانة فارغة.",
+     sfx="صرير الشباك · طقّة الفنجان يمينًا", panel="A1_S2_Window_Hashem", cam=((300, 200, 600), (417, 234, 834)),
+     key=f"{LOOK} Two-shot through the carved wooden serving hatch: {HASH} behind the sill on the cafe side holding a small chalkboard with one empty chalk-drawn box and no writing; a small white coffee cup with a raised geometric base on the sill at right; brass dallah. Dawn light on roshan woodwork and palms behind him. {DANA} in the foreground. No text.",
+     prompt="Uncle Hashem sets his coffee cup on the sill, turns the small chalkboard toward Dana and smiles. Slow push-in. He says warmly in Saudi Hijazi Arabic: \"باقي خانة وحدة في لوحة الفطور… إيش نكتب يا دانة؟\" Sound: wooden shutter creak, cup tapped on wood, quiet morning cafe.")
+shot(id="2.2", scene=2, title="العلبة الفاضية", start=16, end=22, place="رف دانة العلوي",
+     chars=["دانة", "ظل فتفوت"], flour="—", refs=["IMG_1709", "IMG_1708", "SET_A2"],
+     lens="متوسطة — الظل في الخلفية", light="مصباح الرف",
+     action="دانة تنزل علبة جدّتها الصفيح القديمة (بلا اسم) وتهزّها: «تِنّ» فاضية. ظل فتفوت يتحول لجدّة محنية على عصا تمشي ببطء؛ دانة تضحك. الظل يرجع شيفًا ويهز إصبعه.",
+     sfx="رنّة صفيح فاضي · ضحكة · خطوات عصا مضحكة", panel="A4_S3_Brown_Bread_Joy", cam=((500, 150, 600), (300, 360, 340)),
+     key=f"{LOOK} Medium shot: {DANA} holds up an old dented tin flour canister with no label, shaking it, puzzled. On the tiles behind her the lamp casts a shadow of a little hunched grandmother leaning on a cane. No text, no logos on the tin.",
+     prompt="Dana shakes the old tin: it is empty, a hollow clank. The shadow on the wall behind her hobbles like a hunched grandmother with a cane; Dana bursts out laughing. Then the shadow straightens back into a chef and wags one huge finger. Locked-off camera. A small proud male voice says in Saudi Arabic: \"أوّل… كان زمان.\" Sound: hollow tin clank, comic cane taps, laughter.")
+shot(id="2.3", scene=2, title="العلبة الفاضية", start=22, end=28, place="الطاولة والعبوات",
+     chars=["فتفوت", "دانة"], flour="الثلاثة", refs=["IMG_1708", "IMG_1705", "IMG_1709"],
+     lens="من الرف نحو الطاولة", light="المصباح يلف فيضيء العبوات",
+     action="فتفوت يلفّ رأس المصباح بكلتا يديه؛ بقعة الضوء تنزلق على الطاولة وتستقر على العبوات الثلاث، وظل إصبعه العملاق يرسم سهمًا فوقها.",
+     sfx="صرير مفصل المصباح · نغمة عود صاعدة", panel="A1_S2_Window_Hashem", cam=((500, 200, 420), (380, 300, 500)),
+     key=f"{LOOK} On the worktable stand {PACKS}, lit by a warm spotlight from the desk lamp above; on the tiles behind them the giant shadow of a hamster chef's finger points down at them. {DANA} looks at them in wonder. Pack fronts fully visible and unobstructed.",
+     prompt="On the shelf the tiny hamster chef swivels the desk lamp with both paws; the warm spotlight glides across the table and lands on the three flour packs, while his giant shadow finger points at them like an arrow. Dana's eyes widen. Camera slowly tilts down to the packs. The small male voice says in Saudi Arabic: \"الحين؟ حديث!\" Sound: squeaky lamp hinge, rising oud phrase.")
+
+# ============================================================ SCENE 3 — قرص البُر
+shot(id="3.1", scene=3, title="قرص البُر", start=28, end=33, place="طاولة العجن",
      chars=["دانة", "ظل فتفوت"], flour="بر", refs=["IMG_1709", "IMG_1705", "IMG_1708"],
-     lens="من قبالة الكيس 50mm", light="ضوء صباح عسلي + مصباح الرف",
-     action="ظل فتفوت يشير إلى البلاط فوق العبوة. دانة تمسك العبوة من الجنب فيبقى «دقيق بُر» مقروءًا ~ثانيتين، ثم تسكب في وعاء الميزان. قطع مطابق إلى العجين بعد الخلط.",
-     sfx="خشخشة الكيس · انسكاب الدقيق", panel="A4_S3_Brown_Bread_Joy", cam=((150, 300, 300), (220, 280, 420)),
-     prompt="Facing the pack: the hamster's shadow on the tiles points down at the 'Brown flour' pack. Dana grips the pack by its side so the front label stays fully readable for two seconds, paper creases away from the name, the bag's weight visible in her wrist, then pours into a bowl on a kitchen scale. Match cut to the same bowl with mixed brown dough.")
-shot(id="3.2", scene=3, title="قرص البُر", start=27, end=35, place="بين المصباح والبلاط ثم الفرن",
+     lens="من قبالة الكيس 50mm", light="ضوء صباح عسلي",
+     action="دانة تمد يدها للمنخل القديم؛ إصبع الظل العملاق يهتز «لا». تسحب «دقيق بُر» من الجنب (الاسم مقروء ~ثانيتين) وتسكب في وعاء الميزان.",
+     sfx="هزّة «لا» صوتية مضحكة · خشخشة الكيس · انسكاب", panel="A4_S3_Brown_Bread_Joy", cam=((150, 300, 300), (220, 280, 420)),
+     key=f"{LOOK} Early honey light. Medium shot: {DANA} at the worktable reaches toward an old wooden sieve; on the wall behind, a giant shadow finger wags 'no'. Beside her stands the Modern Mills Brown flour pack (white bag, gold wheat logo, brown front panel), front fully visible.",
+     prompt="Dana reaches for the old sieve; the giant shadow finger wags no-no on the wall. She pulls her hand back, picks up the Modern Mills Brown flour pack by its side keeping the front label facing camera for two seconds, and pours flour into a bowl on a kitchen scale. Locked-off. Sound: comic 'tsk' pluck, paper rustle, flour pour.")
+shot(id="3.2", scene=3, title="قرص البُر", start=33, end=41, place="المصباح ← البلاط ← الفرن",
      chars=["فتفوت", "دانة"], flour="بر", refs=["IMG_1708", "IMG_1709"],
-     lens="جانبية من جهة المصباح — تثبيت علاقة المصباح/الرف/الجدار", light="مصباح الرف: الاقتراب يكبّر الظل والابتعاد يصغّره",
-     action="فتفوت يباعد كفّيه ليريها حجم القرص؛ دانة تقلّد على مقاس الظل العملاق. تتسع عيناه فيبتعد عن المصباح نحو البلاط حتى يصغر الظل. تشكّل أقراصًا فردية. صينية نيئة تدخل الفرن ← أخرى تخرج. تفتح قرص العرض تحت إبهاميها: قشرة ولبّ بُر أسمر.",
-     sfx="دفّتان خفيفتان بالكف · قشرة تنفتح", panel="A4_S3_Brown_Bread_Joy", cam=((500, 150, 600), (300, 360, 340)),
-     prompt="Side angle from the lamp: Fatfoot spreads his paws to show the loaf size; Dana copies the giant shadow's span, making a huge loaf; his eyes widen and he steps back from the lamp toward the wall so his shadow shrinks to the true size. She shapes individual round brown loaves with two light pats. Time cut: raw tray into the oven, baked tray out. Close-up: she breaks one round loaf open with her thumbs — crust crackles, dense brown crumb.")
-shot(id="4.1", scene=4, title="الهلال الشبعان", start=35, end=41, place="من الرف إلى الطاولة",
-     chars=["ظل فتفوت", "دانة", "فتفوت"], flour="معجنات", refs=["IMG_1708", "IMG_1705", "IMG_1709"],
-     lens="لقطة واحدة متصلة من الظل إلى الواجهة", light="عسلي",
-     action="تبدأ على كفّي الظل تنطبقان كالهلال وتنتهي على «دقيق المعجنات» مقروءة. دانة ترفع الكيس قبل الإشارة؛ إصبع فتفوت يصل إلى مكانه الفارغ، ينظر إلى يده ويبتسم. نرى القياس.",
-     sfx="خشخشة ورق · ضحكة مكتومة من فتفوت", panel="A3_S4_Cheese_Crescent", cam=((560, 170, 420), (505, 180, 300)),
-     prompt="One continuous shot: starts on the shadow paws closing into a crescent, ends on the readable 'Pastry flour' pack. Dana lifts the pack before Fatfoot points; his tiny finger lands on the empty spot, he looks at his empty paw and smiles proudly. She measures flour into the bowl.")
-shot(id="4.2", scene=4, title="الهلال الشبعان", start=41, end=50, place="طاولة العجن",
+     lens="جانبية من جهة المصباح", light="القرب من المصباح يكبّر الظل",
+     action="فتفوت يباعد كفّيه ليريها حجم القرص؛ دانة تقلّد مقاس الظل العملاق فيطلع قرص ضخم. تتسع عيناه فيبتعد عن المصباح حتى يصغر الظل. قطع زمني: صينية أقراص بُر سمراء تخرج من الفرن، وتفتح دانة قرصًا تحت إبهاميها.",
+     sfx="دفّتان بالكف · قشرة تنفتح", panel="A4_S3_Brown_Bread_Joy", cam=((500, 150, 600), (300, 360, 340)),
+     key=f"{LOOK} Side view: {FAT} on the shelf near the lamp spreads his paws wide; his shadow paws on the tiles are enormous. Below, {DANA} shapes a ridiculously huge round of brown dough to match the shadow. No text.",
+     prompt="The hamster chef shows the loaf size with his paws; Dana copies the giant shadow and makes a huge loaf. His eyes widen; he steps back from the lamp toward the wall and the shadow shrinks to a small loaf size. Dana laughs and shapes small round brown loaves with two light pats. Fatfoot says: \"على قدّ كفّي.\" Dana, eyes on the shadow: \"أيّ كفّ فيهم؟\" Locked-off. Sound: two soft pats.")
+
+# ============================================================ SCENE 4 — الهلال
+shot(id="4.1", scene=4, title="الهلال", start=41, end=47, place="الطاولة والرف",
+     chars=["دانة", "فتفوت"], flour="معجنات", refs=["IMG_1709", "IMG_1708", "IMG_1705"],
+     lens="متوسطة", light="عسلي",
+     action="دانة تمد يدها للملعقة الخشب المتشققة، ثم توقف وتهز إصبعها هي «لا» للملعقة. ظل فتفوت يتجمد في منتصف الهزّة ثم يصفّق مبهورًا. تسحب «دقيق المعجنات».",
+     sfx="تصفيق ظل صغير · خشخشة", panel="A3_S4_Cheese_Crescent", cam=((560, 170, 420), (505, 180, 300)),
+     key=f"{LOOK} Honey morning. {DANA} wags her own finger 'no' at an old cracked wooden spoon in her hand, smirking; on the tiles behind her the hamster chef's shadow is frozen mid finger-wag. The Modern Mills Pastry flour pack (terracotta front panel) stands beside her, front fully visible.",
+     prompt="Dana puts down the cracked wooden spoon and wags her own finger 'no' before the shadow can. The shadow freezes mid-wag, then claps its paws, impressed. On the shelf the tiny hamster chef claps too. Dana lifts the Pastry flour pack, front facing camera, and measures it into a bowl. Locked-off. Sound: tiny applause, paper rustle, a cheeky oud pluck.")
+shot(id="4.2", scene=4, title="الهلال", start=47, end=56, place="طاولة العجن",
      chars=["دانة", "فتفوت"], flour="معجنات", refs=["IMG_1709", "IMG_1708"],
-     lens="مقرّبة على اليدين والعجين", light="عسلي دافئ",
-     action="مطابقة من دائرة الوعاء إلى دوائر العجين بعد الراحة والفرد. جبن في الدائرة، الطيّة الأولى تفشل والحشوة منتفخة؛ فتفوت ينفخ خدّيه رغمًا عنه. تخفف الحشوة وتقرص الهلال ثلاث مرات. قطع مطابق إلى هلال ذهبي بنفس الشقوق.",
-     sfx="فرد العجين · ثلاث قرصات على الحافة · فراغ موسيقي قبل «أنا؟»", panel="A3_S4_Cheese_Crescent", cam=((417, 234, 834), (330, 380, 380)),
-     prompt="Match cut from the round bowl to rested, rolled dough circles. Dana spoons white cheese in; first fold fails, the crescent gapes overstuffed. On the shelf Fatfoot involuntarily puffs his cheeks. She laughs, removes some filling, seals the crescent with exactly three pinches on the edge. Match cut to the same crescent baked golden with the same three pinch marks. Dough deforms softly under fingertips.")
-shot(id="5.1", scene=5, title="انطفأ الشيف", start=50, end=55, place="بين الفرن والمصباح",
+     lens="مقرّبة على اليدين", light="عسلي دافئ",
+     action="دوائر عجين، جبن أبيض، طيّة أولى منتفخة لا تنغلق؛ فتفوت ينفخ خدّيه رغمًا عنه. دانة تضحك، تخفف الحشوة وتقرص الحافة ثلاث قرصات. قطع مطابق إلى هلال ذهبي بالقرصات نفسها.",
+     sfx="فرد العجين · ثلاث قرصات · فراغ موسيقي قبل «أنا؟»", panel="A3_S4_Cheese_Crescent", cam=((417, 234, 834), (330, 380, 380)),
+     key=f"{LOOK} Close shot: {DANA}'s hands try to fold an overstuffed dough crescent with white cheese bulging out; behind on the shelf {FAT} has his cheeks comically puffed out. No text.",
+     prompt="The overstuffed crescent gapes open; the hamster chef puffs his cheeks without meaning to. Dana says, laughing: \"أظنّك شبعت.\" A beat of silence, then he says with puffed cheeks: \"أنا؟\" She removes some cheese and seals the crescent edge with exactly three pinches. Slow push-in on the hands. Sound: soft dough, three pinches.")
+
+# ============================================================ SCENE 5 — انطفأ الشيف
+shot(id="5.1", scene=5, title="انطفأ الشيف", start=56, end=61, place="الحامل بين المصباح والبلاط",
      chars=["دانة", "فتفوت"], flour="—", refs=["IMG_1709", "IMG_1708"],
-     lens="جانبية: خط المصباح ← فتفوت ← البلاط", light="إضاءة المطبخ ثابتة؛ الصينية تحجب ضوء المصباح وحده",
-     action="ترفع دانة صينية الفطائر الساخنة وتضعها على حامل التبريد العالي على مسار الضوء. حافة الصينية تمسح الظل تدريجيًا: القبعة ثم الكفّين.",
-     sfx="الموسيقى تنسحب · ينقطع إيقاع الطي", panel="B2_S5_Oven_Tray", cam=((330, 190, 420), (417, 234, 834)),
-     prompt="Side angle showing the lamp, Fatfoot and the tiled wall in one line. Dana, in a quilted oven mitt, places a hot tray of golden cheese crescents on a tall metal cooling rack that sits in the lamp's beam. The tray's edge gradually wipes away the shadow — first the chef-hat silhouette, then the paws. Room lighting stays unchanged; only the lamp is blocked.")
-shot(id="5.2", scene=5, title="انطفأ الشيف", start=55, end=61, place="الحامل ← الشباك",
-     chars=["دانة", "فتفوت (صوت)"], flour="—", refs=["IMG_1709"],
-     lens="قريبة على القفاز ثم تحويل بؤري إلى الفنجان", light="ثابت",
-     action="القفاز قرب الصينية؛ رنّة فنجان هاشم من جهة الشباك (يمين) تسحب البؤرة إلى الفنجان. بعد سؤال فتفوت تنزل يدها عن الحامل وتبحث بعينيها عن عبوة أخرى.",
-     sfx="رنّة فنجان حقيقية — يمين الصورة، نفس جهة 2.1", panel="B2_S5_Oven_Tray", cam=((640, 290, 360), (180, 300, 400)),
-     prompt="Close on the oven mitt reaching to move the tray; a real porcelain cup chimes from the hatch side (screen right, same side as before) and focus racks to Hashem's coffee cup on the sill. After Fatfoot's question from behind the tray, Dana lowers her hand from the rack and her eyes search for another flour pack.")
-shot(id="6.1", scene=6, title="خَتْم دانة", start=61, end=67, place="طاولة دانة — بلا إشارة",
+     lens="جانبية: مصباح ← فتفوت ← بلاط", light="الصينية تحجب المصباح وحده",
+     action="دانة بقفاز الفرن تضع صينية الهلالات الذهبية على حامل تبريد عالٍ في مسار الضوء؛ حافة الصينية تمسح الظل تدريجيًا: القبعة ثم الكفّين.",
+     sfx="الموسيقى تنسحب", panel="B2_S5_Oven_Tray", cam=((330, 190, 420), (417, 234, 834)),
+     key=f"{LOOK} Side view: {DANA} in a quilted oven mitt lifts a tray of golden cheese crescents onto a tall metal cooling rack placed between the shelf lamp and the tiled wall; the hamster chef's shadow is half covered by the tray's dark rectangle. No text.",
+     prompt="Dana slides the hot tray onto the tall rack; the tray's edge slowly wipes the chef shadow off the wall, hat first, then paws, until the wall is plain. The room light stays the same. Locked-off. The music fades to silence; only a soft oven hum.")
+shot(id="5.2", scene=5, title="انطفأ الشيف", start=61, end=67, place="الحامل ← الشباك",
+     chars=["دانة", "فتفوت (صوت)"], flour="—", refs=["IMG_1709", "SET_A1"],
+     lens="قريبة على القفاز ثم تحويل بؤري", light="ثابت",
+     action="رنّة فنجان هاشم يمين الصورة؛ البؤرة تنتقل إلى الفنجان. بعد سؤال فتفوت تنزل يدها وتبحث بعينيها عن عبوة.",
+     sfx="رنّة فنجان حقيقية — يمين", panel="B2_S5_Oven_Tray", cam=((640, 290, 360), (180, 300, 400)),
+     key=f"{LOOK} Close shot of {DANA} in an oven mitt near the cooling tray, turning her head toward the serving hatch at screen right where a small white coffee cup sits on the sill. No text.",
+     prompt="A porcelain cup chimes from the hatch at screen right; focus racks to the coffee cup. Dana calls: \"فتفوت؟\" From behind the tray the small male voice asks gently: \"مع قهوتك إنتِ… إيش تحبّين؟\" Dana lowers her hand and her eyes search the table. Sound: real cup chime from the right, silence otherwise.")
+
+# ============================================================ SCENE 6 — ختم دانة
+shot(id="6.1", scene=6, title="ختم دانة", start=67, end=73, place="طاولة دانة — بلا إشارة",
      chars=["دانة"], flour="فاخر", refs=["IMG_1709", "IMG_1705"],
-     lens="متوسطة؛ الواجهة الأمامية مقروءة ثانيتين", light="عسلي",
-     action="دانة تقرر قبل أن تنظر إلى الرف: تسحب «دقيق فاخر» بقرار واضح. تتبّع الدقيق إلى وعاء الزبدة والهيل؛ لفّة ملعقة تختصر الخلط.",
+     lens="متوسطة؛ الواجهة مقروءة ثانيتين", light="عسلي",
+     action="دانة تسحب «دقيق فاخر» بقرار واضح دون أن تنظر للرف، والدقيق يدخل وعاء الزبدة والهيل.",
      sfx="خشخشة · ملعقة في وعاء", panel="B1_S6_Cup_Stamp", cam=((140, 200, 360), (300, 250, 560)),
-     prompt="Dana decides before looking at the shelf: a deliberate pull of the 'Superior flour' pack, front label readable for two seconds. Follow the flour into a bowl of butter and green cardamom; one spoon turn compresses the mixing.")
-shot(id="6.2", scene=6, title="خَتْم دانة", start=67, end=73, place="طاولة دانة",
+     key=f"{LOOK} {DANA} confidently pulls the Modern Mills Superior flour pack (white bag, gold wheat logo, blue front panel) toward a bowl of butter and green cardamom pods, front label fully visible. No other text.",
+     prompt="Dana decides on her own, without looking at the shelf: she pulls the Superior flour pack forward, label facing camera for two seconds, and pours it into the bowl of butter and cardamom; one spoon turn. She says with a smile: \"بسكوت هيل… عليه ختم المقهى.\" Locked-off. Sound: paper rustle, spoon in bowl.")
+shot(id="6.2", scene=6, title="ختم دانة", start=73, end=79, place="طاولة دانة",
      chars=["دانة"], flour="فاخر", refs=["IMG_1709"],
-     lens="ماكرو على قاع الفنجان", light="عسلي جانبي يبرز النقش",
-     action="قاع فنجان نظيف من طقم المقهى عليه وردة هندسية بارزة؛ تضغطه في مربع العجين وترفعه. الختم يتكرر على ثلاث قطع، كل ضغطة من يدها.",
-     sfx="غمس طري مكتوم ×3 — نفس الصوت", panel="B1_S6_Cup_Stamp", cam=((470, 300, 380), (430, 330, 300)),
-     prompt="Macro: the base of a clean café coffee cup with a raised geometric rosette. Dana presses it into a square of cardamom shortbread dough and lifts it, leaving a crisp flower imprint. Repeat on three consecutive squares, each press by her own hand, same soft muffled sound.")
-shot(id="6.3", scene=6, title="خَتْم دانة", start=73, end=78, place="الحامل والرف",
+     lens="ماكرو", light="عسلي جانبي",
+     action="قاع فنجان نظيف بوردة هندسية بارزة يُضغط في مربع العجين ويُرفع — ثلاث مرات على ثلاث قطع.",
+     sfx="غمس طري مكتوم ×3", panel="B1_S6_Cup_Stamp", cam=((470, 300, 380), (430, 330, 300)),
+     key=f"{LOOK} Macro: a hand presses the base of a clean white coffee cup with a raised geometric rosette into a square of pale cardamom shortbread dough; two stamped squares beside it show the flower imprint. No text.",
+     prompt="Macro. Dana presses the cup base into the dough square and lifts it, revealing a crisp rosette imprint; she repeats on the next square, and the next: three presses, same soft muffled sound. Slow slide along the row.")
+shot(id="6.3", scene=6, title="ختم دانة", start=79, end=84, place="الحامل والرف",
      chars=["دانة", "فتفوت"], flour="فاخر", refs=["IMG_1709", "IMG_1708"],
      lens="قطع مطابق نيّئ ← مخبوز", light="يعود ضوء المصباح",
-     action="قطع مطابق من نقش نيّئ إلى نقش ذهبي. تزيح دانة صينية الفطائر الباردة عن الحامل فيعود الظل. تضع بسكوتة في صحن فتفوت الصغير على رفه وتحتفظ بالصحن الكبير للمقهى.",
+     action="البسكوت ذهبي بعد الخَبز. دانة تزيح الصينية الباردة فيعود الظل ويرى البسكوت. فتفوت مذهول؛ دانة تميّل رأسها مثل حركة الشيف.",
      sfx="عودة نغمة العود", panel="B1_S6_Cup_Stamp", cam=((360, 370, 320), (417, 234, 834)),
-     prompt="Match cut raw imprint to the same imprint baked golden. Dana lifts the cooled crescent tray off the rack — the lamp beam returns and Fatfoot's shadow reappears, seeing her hold the first cookie. She places one cookie on Fatfoot's tiny plate on his shelf and keeps the long plate for the café.")
-shot(id="7.1", scene=7, title="الفطور اللي فاز", start=78, end=85, place="شباك التقديم",
-     chars=["عمّ هاشم", "أمّ لين", "فتفوت"], flour="الثلاثة", refs=["IMG_1711", "IMG_1710", "IMG_1708"],
-     lens="مستوى الصحن — مقرّبات طعام", light="صباح عسلي كامل",
-     action="هاشم يتذوق قرص البُر وحده؛ يقسم فطيرة الجبن مع أمّ لين فيظهر الجبن؛ يكسر بسكوتة الهيل قرب الفنجان فيسقط فتات في صحنه. في العمق فتفوت يلتقط فتات بسكوتته من منديله.",
-     sfx="الموسيقى صامتة — قشرة · انفصال الفطيرة · كسرة بسكوت", panel="B4_S7_Hashem_Serves", cam=((400, 300, 360), (420, 260, 560)),
-     prompt="Plate-level food close-ups at the hatch: Hashem tastes the brown loaf alone, chewing before speaking; he splits a cheese crescent with Um Lin (black embroidered abaya, dark floral shawl, vegetable basket) revealing stretchy white cheese; he snaps a cardamom cookie by his coffee cup, crumbs fall into the saucer. Deep background: Fatfoot on his shelf nibbling crumbs from his own cookie off his neckerchief. Food fills the frame.")
-shot(id="7.2", scene=7, title="الفطور اللي فاز", start=85, end=90, place="الشباك + البلاط في الخلفية",
-     chars=["دانة", "عمّ هاشم"], flour="الثلاثة", refs=["IMG_1709", "IMG_1711", "IMG_1708"],
-     lens="قريبة على وجه دانة ← يد هاشم", light="المصباح في الخلفية",
-     action="سؤال على وجه دانة، ثم يد هاشم تجمع القرص والهلال والبسكوتة في صحن واحد. على البلاط خلف دانة يلتقي ظل كفّها بكف فتفوت. تنسحب نظرة هاشم من الصحن إلى الظلّين.",
+     key=f"{LOOK} {DANA} holds up a golden baked square cookie stamped with a flower; behind her the hamster chef's shadow has returned on the tiles, leaning in amazed; on the shelf {FAT} stares. No text.",
+     prompt="Dana lifts the cooled tray away; the lamp beam returns and the chef shadow reappears, staring at her stamped cookie. He says, impressed: \"هذي ما علّمتك إيّاها.\" Dana tilts her head exactly like the chef does and answers: \"هذي… حديثة.\" She places one cookie on his tiny plate on the shelf. Locked-off. Sound: oud returns.")
+
+# ============================================================ SCENE 7 — الفطور
+shot(id="7.1", scene=7, title="الفطور", start=84, end=91, place="شباك التقديم",
+     chars=["عمّ هاشم", "أمّ لين", "فتفوت"], flour="الثلاثة", refs=["IMG_1711", "IMG_1710", "SET_A1"],
+     lens="مستوى الصحن", light="صباح عسلي كامل",
+     action="هاشم يتذوّق قرص البُر بصمت، يقسم الهلال مع أمّ لين فيظهر الجبن، يكسر بسكوتة الهيل قرب الفنجان.",
+     sfx="الموسيقى صامتة — قشرة · انفصال الفطيرة · كسرة", panel="B4_S7_Hashem_Serves", cam=((400, 300, 360), (420, 260, 560)),
+     key=f"{LOOK} Full honey morning at the serving hatch: {HASH} holds a long plate with a round brown loaf, a golden cheese crescent and a flower-stamped cardamom cookie; beside him {UML} leans in. Brass dallah and cups on the sill. No text.",
+     prompt="Plate-level food close-ups, no music: Hashem breaks the brown loaf and chews silently; he splits the cheese crescent with Um Lin, white cheese stretching; he snaps the cardamom cookie by his cup, crumbs fall into the saucer. They chew, eyes closing. Slow push-in. Sound: crust crackle, pastry tearing, cookie snap.")
+shot(id="7.2", scene=7, title="الفطور", start=91, end=96, place="الشباك + البلاط",
+     chars=["عمّ هاشم", "دانة"], flour="الثلاثة", refs=["IMG_1711", "IMG_1709", "IMG_1705"],
+     lens="قريبة ← متوسطة", light="المصباح في الخلفية",
+     action="هاشم يسأل؛ دانة تلفّ العبوات الثلاث نحوه بلا كلام. على البلاط خلفها يضرب ظل كفّها كفّ فتفوت.",
      sfx="—", panel="B4_S7_Hashem_Serves", cam=((420, 280, 420), (520, 140, 340)),
-     prompt="Close on Dana's questioning face, then Hashem's hand gathering one brown loaf, one cheese crescent and one stamped cookie onto a single plate. On the tiles behind Dana her hand's shadow (green sleeve) meets Fatfoot's tiny furry paw's shadow — a high five. Hashem's gaze drifts from the plate to the two shadows.")
-shot(id="7.3", scene=7, title="الفطور اللي فاز", start=90, end=94, place="لوح الطباشير + أمّ لين",
+     key=f"{LOOK} {DANA} at the hatch turns {PACKS} to face {HASH}, smiling without a word; on the tiles behind her, her hand's shadow high-fives the tiny hamster chef's paw shadow. Pack fronts fully visible.",
+     prompt="Hashem asks, amazed: \"من وين هالطعم؟\" Dana says nothing: she turns the three flour packs to face him and smiles. Behind her on the tiles, her shadow hand and the little hamster's shadow paw meet in a high five. Locked-off. Sound: a soft clap, a warm oud chord.")
+shot(id="7.3", scene=7, title="الفطور", start=96, end=100, place="لوح الطباشير + أمّ لين",
      chars=["عمّ هاشم", "أمّ لين"], flour="—", refs=["IMG_1711", "IMG_1710"],
-     lens="مقرّبة على الطبشور ثم متوسطة لأمّ لين", light="صباح",
-     action="طرف الطبشور يمر على آخر حرف فتنكشف الخانة: «فطور الظلّين». ترفع أمّ لين إصبعين وتطلب صحنين ووجهها مرئي.",
+     lens="مقرّبة ← متوسطة", light="صباح",
+     action="الطبشور يكمل آخر حرف (الاسم يُركّب عربيًا لاحقًا). أمّ لين ترفع إصبعين ووجهها مرئي.",
      sfx="جرّة الطبشور الأخيرة", panel="B4_S7_Hashem_Serves", cam=((700, 90, 260), (620, 260, 600)),
-     prompt="Chalk tip finishes the last letter; the slot under the board title now reads the dish name (Arabic overlay added in compositing, not generated). Um Lin raises two fingers, face clearly visible, ordering two plates.")
-shot(id="8.1", scene=8, title="لكلّ وصفة دقيقها", start=94, end=98, place="طاولة المخبز — لقطة المنتج",
-     chars=["دانة", "فتفوت"], flour="الثلاثة", refs=["IMG_1705", "IMG_1708"],
-     lens="أمامية مستوية 50mm", light="صباح جانبي، ورق العبوات مطفأ",
-     action="من يسار المشاهد: دقيق بُر + قرص، دقيق فاخر + بسكوت، دقيق المعجنات + هلال. دانة تضع صحن التذوق الطويل لتكتمل الأزواج. فتفوت ينحني بقبعته في مساحة علوية بعيدة عن الشعار.",
+     key=f"{LOOK} {UML} at the cafe hatch raises two fingers with a knowing smile; behind her {HASH} finishes writing on a small chalkboard seen edge-on. No readable text.",
+     prompt="Hashem finishes a chalk stroke on the board; Um Lin raises two fingers, face clearly visible, and says confidently in Saudi Arabic: \"أجل لي صحنين.\" Locked-off. Sound: last chalk scratch, cafe murmur.")
+
+# ============================================================ SCENE 8 — القفلة
+shot(id="8.1", scene=8, title="لكلّ وصفة دقيقها", start=100, end=104, place="طاولة المخبز",
+     chars=["فتفوت"], flour="الثلاثة", refs=["IMG_1705", "IMG_1708"],
+     lens="أمامية مستوية", light="صباح جانبي",
+     action="الأطباق الثلاثة أمام أكياسها؛ علبة الجدّة على الرف صارت حاملة ملاعق. فتفوت ينحني بقبعته في مساحة علوية.",
      sfx="دقّتا الكف تعودان فوق نغمة عود", panel="B3_S8_Product_Pairs", cam=((417, 260, 700), (417, 234, 834)),
-     prompt="Frontal product shot: three Modern Mills home packs left to right Brown, Superior, Pastry, each with its matching bake in front on a long plate — brown loaf, stamped cardamom cookie, cheese crescent. Matte paper, side morning light, plate rim below the labels. Fatfoot bows with his hat on his shelf in upper negative space; hat shadow never crosses a pack.")
-shot(id="8.2", scene=8, title="لكلّ وصفة دقيقها", start=98, end=102, place="القفلة",
+     key=f"{LOOK} Frontal product shot on the worktable: {PACKS}, each with its bake in front on one long plate: round brown loaf before Brown, flower-stamped cookie before Superior, cheese crescent before Pastry. High on the shelf above, {FAT} bows with his hat and the grandmother's old tin now holds wooden spoons. Pack fronts sharp and unobstructed.",
+     prompt="Very slow push-in. On the shelf the hamster chef bows, sweeping his hat; his shadow tips its hat high on the tiles, away from the packs. A narrator's calm voice says in Arabic: \"المطاحن الحديثة. لكلّ وصفة دقيقها.\" Sound: two soft pats, short oud phrase.")
+shot(id="8.2", scene=8, title="لكلّ وصفة دقيقها", start=104, end=108, place="القفلة",
      chars=["الراوي"], flour="الثلاثة", refs=["IMG_1705"],
      lens="ثابت 4 ثوانٍ", light="ثابت",
-     action="استقرار كامل لأربع ثوانٍ، أسماء المنتجات مقروءة، والعبارة «لكلّ وصفة دقيقها.» في مساحة سالبة.",
-     sfx="نهاية جملة العود + وقت لقراءة الأسماء", panel="B3_S8_Product_Pairs", cam=((417, 234, 834), (417, 234, 834)),
-     prompt="Locked-off 4-second hold of the product line-up. Tagline added in compositing only.")
+     action="ثبات كامل أربع ثوانٍ على صورة العبوات الأصلية، والعبارة «لكلّ وصفة دقيقها.» في مساحة سالبة.",
+     sfx="نهاية العود", panel="B3_S8_Product_Pairs", cam=((417, 234, 834), (417, 234, 834)),
+     key="(composited in edit from the real pack artwork — not generated)", prompt="(composited end card)")
 
-# ------------------------------------------------------------------ dialogue
-# (shot, start_s, end_s, speaker, line)
 DIALOGUE = [
-    ("1.1", 3.0, 4.8, "دانة", "حتى هذي أسوّيها؟"),
-    ("1.2", 6.4, 7.8, "فَتْفوت", "هذي شقلبة!"),
-    ("2.1", 11.0, 15.6, "عمّ هاشم", "باقي خانة وحدة في لوحة الفطور. إيش نكتب يا دانة؟"),
-    ("2.2", 18.4, 21.2, "دانة", "ذوق الثلاثة… وبعدين اختار."),
-    ("3.2", 28.4, 30.0, "فَتْفوت", "على قدّ كفّي."),
-    ("3.2", 30.8, 32.6, "دانة", "أيّ كفّ فيهم؟"),
-    ("4.2", 44.4, 46.0, "دانة", "أظنّك شبعت."),
-    ("4.2", 47.0, 47.9, "فَتْفوت", "أنا؟"),
-    ("5.2", 56.0, 56.9, "دانة", "فَتْفوت؟"),
-    ("5.2", 57.4, 60.2, "فَتْفوت", "مع قهوتك إنتِ… إيش تحبّين؟"),
-    ("6.1", 62.0, 66.4, "دانة", "بسكوت هيل. بس أبغى كل حبّة عليها خَتْم المقهى."),
-    ("6.3", 73.6, 75.2, "فَتْفوت", "هذي ما علّمتك إيّاها."),
-    ("6.3", 75.8, 77.6, "دانة", "ذوقها وبعدين احكم."),
-    ("7.2", 85.3, 87.0, "دانة", "ها… أيّ واحد نكتب؟"),
-    ("7.2", 87.5, 89.6, "عمّ هاشم", "مين قال لازم أفرّقهم؟"),
-    ("7.3", 91.8, 93.6, "أمّ لين", "أجل لي صحنين."),
-    ("8.2", 98.3, 101.3, "الراوي", "المطاحن الحديثة. لكلّ وصفة دقيقها."),
+    ("1.1", 2.8, 4.6, "دانة", "حتى هذي أسوّيها؟"),
+    ("1.2", 6.6, 8.6, "فَتْفوت", "هذي شقلبة… حديثة!"),
+    ("2.1", 11.5, 15.6, "عمّ هاشم", "باقي خانة وحدة في لوحة الفطور… إيش نكتب يا دانة؟"),
+    ("2.2", 19.8, 21.6, "فَتْفوت", "أوّل… كان زمان."),
+    ("2.3", 24.6, 26.4, "فَتْفوت", "الحين؟ حديث!"),
+    ("3.2", 35.0, 36.4, "فَتْفوت", "على قدّ كفّي."),
+    ("3.2", 37.0, 38.6, "دانة", "أيّ كفّ فيهم؟"),
+    ("4.2", 50.0, 51.4, "دانة", "أظنّك شبعت."),
+    ("4.2", 52.4, 53.2, "فَتْفوت", "أنا؟"),
+    ("5.2", 62.0, 62.8, "دانة", "فَتْفوت؟"),
+    ("5.2", 63.3, 66.0, "فَتْفوت", "مع قهوتك إنتِ… إيش تحبّين؟"),
+    ("6.1", 69.6, 72.4, "دانة", "بسكوت هيل… عليه ختم المقهى."),
+    ("6.3", 80.0, 81.6, "فَتْفوت", "هذي ما علّمتك إيّاها."),
+    ("6.3", 82.0, 83.6, "دانة", "هذي… حديثة."),
+    ("7.2", 91.4, 92.8, "عمّ هاشم", "من وين هالطعم؟"),
+    ("7.3", 97.6, 99.4, "أمّ لين", "أجل لي صحنين."),
+    ("8.1", 100.6, 103.6, "الراوي", "المطاحن الحديثة. لكلّ وصفة دقيقها."),
 ]
 
-# ------------------------------------------------------------------ temp sound map (seconds)
 SFX = [
-    (5.4, "wood_roll"), (7.0, "tiny_thud"), (8.0, "laugh_marker"),
-    (12.2, "cup_tap"), (21.0, "chalk_tap"),
-    (23.0, "paper"), (29.0, "pat"), (29.35, "pat"), (34.0, "crust"),
-    (36.5, "paper"), (42.5, "roll"), (48.2, "pinch"), (48.6, "pinch"), (49.0, "pinch"),
-    (57.0, "cup_ding"),
-    (61.8, "paper"), (68.0, "stamp"), (69.7, "stamp"), (71.4, "stamp"),
-    (79.6, "crust"), (81.4, "tear"), (83.4, "snap"),
-    (90.2, "chalk_scratch"),
-    (94.8, "pat"), (95.15, "pat"),
+    (5.4, "wood_roll"), (8.4, "tiny_thud"),
+    (11.0, "cup_tap"), (17.0, "paper"), (17.5, "tin"), (22.4, "chalk_tap"),
+    (30.0, "paper"), (34.0, "pat"), (34.35, "pat"), (40.0, "crust"),
+    (43.0, "paper"), (48.0, "roll"), (54.2, "pinch"), (54.6, "pinch"), (55.0, "pinch"),
+    (61.6, "cup_ding"),
+    (67.6, "paper"), (74.0, "stamp"), (75.7, "stamp"), (77.4, "stamp"),
+    (85.4, "crust"), (87.4, "tear"), (89.4, "snap"),
+    (96.2, "chalk_scratch"),
+    (100.4, "pat"), (100.75, "pat"),
 ]
-MUSIC_OFF = [(50.0, 61.0), (78.0, 85.0)]  # music pulled out: shadow blocked + tasting
+MUSIC_OFF = [(56.0, 67.0), (84.0, 91.0)]

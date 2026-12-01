@@ -44,180 +44,190 @@ Character sheet: Um Lin, neighbourhood woman in her 40s, black embroidered abaya
 
 ### 1.1 · الشقلبة · 00:00–00:05 (120 إطار)
 
-- **المراجع:** IMG_1709, IMG_1708  ·  **الدقيق:** —  ·  **العدسة:** متوسطة 50mm — مستوى كتف دانة
+- **المراجع:** IMG_1709, IMG_1708, SET_A2  ·  **الدقيق:** —  ·  **العدسة:** متوسطة 50mm — مستوى كتف دانة
 - **الحوار:** دانة: «حتى هذي أسوّيها؟»
 - **الصوت:** خشب يدور على خشب
 
 ```
-Medium shot at Dana's shoulder height in a warm Jeddah bakery before dawn. On a matte ivory tiled wall, a giant shadow of a chef rolls dough with a rolling pin; Dana (dusty-pink hijab, calm green dress, flour-dusted beige apron) mirrors the shadow's arm moves with her own full-size rolling pin. The shadow's motion becomes suddenly exaggerated — it starts a somersault over the pin. The light source stays off-frame. Blue dawn light from the window, soft warm interior fill on faces.
+The giant chef shadow on the tiles rolls dough; Dana copies each stroke with her rolling pin. Suddenly the shadow flips into a full somersault over its rolling pin. Dana stops mid-move, crosses her arms and raises an eyebrow. Locked-off camera. Dana says in light Saudi Hijazi Arabic, amused: "حتى هذي أسوّيها؟" Sound: wood rolling on wood, soft playful oud.
 ```
 
 ### 1.2 · الشقلبة · 00:05–00:10 (120 إطار)
 
-- **المراجع:** IMG_1708, IMG_1709  ·  **الدقيق:** —  ·  **العدسة:** قطع مطابق من دوران النشّابة إلى محورها الصغير — زاوية من مستوى الرف
-- **الحوار:** فَتْفوت: «هذي شقلبة!»
-- **الصوت:** خبطة صغيرة جدًا مقارنة بحجم الظل، ثم ضحكة دانة
+- **المراجع:** IMG_1708, SET_A2  ·  **الدقيق:** —  ·  **العدسة:** مستوى الرف — دفع بطيء
+- **الحوار:** فَتْفوت: «هذي شقلبة… حديثة!»
+- **الصوت:** خبطة صغيرة جدًا · ضحكة دانة
 
 ```
-Match cut from the spinning shadow rolling pin to its tiny real axis: shelf-level reveal of Fatfoot, a golden hamster chef (white chef hat, red knotted neckerchief, very short wheat-coloured apron with side tie) hanging by his apron tie from a miniature rolling pin in front of an old metal desk lamp, feet in the air. Still dangling, he straightens his hat with dignity, whiskers trembling. Behind him Dana sets her rolling pin down and laughs, hand over mouth. Tiny thud sound.
+Slow push-in. The tiny hamster chef dangles from his apron tie, little feet kicking; with great dignity he straightens his chef hat while still hanging, then unhooks himself and lands on the shelf with a tiny bump. He says proudly in Arabic, a slightly high natural male voice: "هذي شقلبة… حديثة!" Off-screen a young woman laughs. Sound: tiny bump, playful oud pluck.
 ```
 
-### 2.1 · خانة واحدة · 00:10–00:16 (144 إطار)
+### 2.1 · العلبة الفاضية · 00:10–00:16 (144 إطار)
 
-- **المراجع:** IMG_1711, IMG_1709  ·  **الدقيق:** —  ·  **العدسة:** لقطة ثنائية عبر الشباك 35mm
-- **الحوار:** عمّ هاشم: «باقي خانة وحدة في لوحة الفطور. إيش نكتب يا دانة؟»
-- **الصوت:** صرير الشباك · طقّة الفنجان على الخشب (يمين الكادر)
-
-```
-Two-shot through a wooden serving hatch between a bakery and a Jeddah café. Uncle Hashem (white thobe, grey beard, red shemagh, black agal) opens the hatch, sets a small coffee cup with a raised geometric base on the sill (screen right) and turns a small chalkboard toward Dana. Board shows a title and one empty slot. Dawn light grazes carved roshan woodwork behind the café. Brass dallah on the counter.
-```
-
-### 2.2 · خانة واحدة · 00:16–00:22 (144 إطار)
-
-- **المراجع:** IMG_1709, IMG_1705  ·  **الدقيق:** الثلاثة  ·  **العدسة:** متوسطة — تتبع نظرة دانة
-- **الحوار:** دانة: «ذوق الثلاثة… وبعدين اختار.»
-- **الصوت:** انزلاق الصحن على الخشب · وقع الطبشور في حامله
+- **المراجع:** IMG_1711, IMG_1709, SET_A1  ·  **الدقيق:** —  ·  **العدسة:** ثنائية عبر الشباك 35mm
+- **الحوار:** عمّ هاشم: «باقي خانة وحدة في لوحة الفطور… إيش نكتب يا دانة؟»
+- **الصوت:** صرير الشباك · طقّة الفنجان يمينًا
 
 ```
-Dana's eyeline leads across three Modern Mills home flour packs standing on her wooden table — brown-panel 'Brown', blue-panel 'Superior', terracotta-panel 'Pastry' (exact front design from the reference, no invented lettering). She slides a long, empty speckled serving plate across the wood toward the hatch. Hashem leaves it waiting on the sill.
+Uncle Hashem sets his coffee cup on the sill, turns the small chalkboard toward Dana and smiles. Slow push-in. He says warmly in Saudi Hijazi Arabic: "باقي خانة وحدة في لوحة الفطور… إيش نكتب يا دانة؟" Sound: wooden shutter creak, cup tapped on wood, quiet morning cafe.
 ```
 
-### 3.1 · قرص البُر · 00:22–00:27 (120 إطار)
+### 2.2 · العلبة الفاضية · 00:16–00:22 (144 إطار)
+
+- **المراجع:** IMG_1709, IMG_1708, SET_A2  ·  **الدقيق:** —  ·  **العدسة:** متوسطة — الظل في الخلفية
+- **الحوار:** فَتْفوت: «أوّل… كان زمان.»
+- **الصوت:** رنّة صفيح فاضي · ضحكة · خطوات عصا مضحكة
+
+```
+Dana shakes the old tin: it is empty, a hollow clank. The shadow on the wall behind her hobbles like a hunched grandmother with a cane; Dana bursts out laughing. Then the shadow straightens back into a chef and wags one huge finger. Locked-off camera. A small proud male voice says in Saudi Arabic: "أوّل… كان زمان." Sound: hollow tin clank, comic cane taps, laughter.
+```
+
+### 2.3 · العلبة الفاضية · 00:22–00:28 (144 إطار)
+
+- **المراجع:** IMG_1708, IMG_1705, IMG_1709  ·  **الدقيق:** الثلاثة  ·  **العدسة:** من الرف نحو الطاولة
+- **الحوار:** فَتْفوت: «الحين؟ حديث!»
+- **الصوت:** صرير مفصل المصباح · نغمة عود صاعدة
+
+```
+On the shelf the tiny hamster chef swivels the desk lamp with both paws; the warm spotlight glides across the table and lands on the three flour packs, while his giant shadow finger points at them like an arrow. Dana's eyes widen. Camera slowly tilts down to the packs. The small male voice says in Saudi Arabic: "الحين؟ حديث!" Sound: squeaky lamp hinge, rising oud phrase.
+```
+
+### 3.1 · قرص البُر · 00:28–00:33 (120 إطار)
 
 - **المراجع:** IMG_1709, IMG_1705, IMG_1708  ·  **الدقيق:** دقيق بُر  ·  **العدسة:** من قبالة الكيس 50mm
 - **الحوار:** —
-- **الصوت:** خشخشة الكيس · انسكاب الدقيق
+- **الصوت:** هزّة «لا» صوتية مضحكة · خشخشة الكيس · انسكاب
 
 ```
-Facing the pack: the hamster's shadow on the tiles points down at the 'Brown flour' pack. Dana grips the pack by its side so the front label stays fully readable for two seconds, paper creases away from the name, the bag's weight visible in her wrist, then pours into a bowl on a kitchen scale. Match cut to the same bowl with mixed brown dough.
+Dana reaches for the old sieve; the giant shadow finger wags no-no on the wall. She pulls her hand back, picks up the Modern Mills Brown flour pack by its side keeping the front label facing camera for two seconds, and pours flour into a bowl on a kitchen scale. Locked-off. Sound: comic 'tsk' pluck, paper rustle, flour pour.
 ```
 
-### 3.2 · قرص البُر · 00:27–00:35 (192 إطار)
+### 3.2 · قرص البُر · 00:33–00:41 (192 إطار)
 
-- **المراجع:** IMG_1708, IMG_1709  ·  **الدقيق:** دقيق بُر  ·  **العدسة:** جانبية من جهة المصباح — تثبيت علاقة المصباح/الرف/الجدار
+- **المراجع:** IMG_1708, IMG_1709  ·  **الدقيق:** دقيق بُر  ·  **العدسة:** جانبية من جهة المصباح
 - **الحوار:** فَتْفوت: «على قدّ كفّي.» / دانة: «أيّ كفّ فيهم؟»
-- **الصوت:** دفّتان خفيفتان بالكف · قشرة تنفتح
+- **الصوت:** دفّتان بالكف · قشرة تنفتح
 
 ```
-Side angle from the lamp: Fatfoot spreads his paws to show the loaf size; Dana copies the giant shadow's span, making a huge loaf; his eyes widen and he steps back from the lamp toward the wall so his shadow shrinks to the true size. She shapes individual round brown loaves with two light pats. Time cut: raw tray into the oven, baked tray out. Close-up: she breaks one round loaf open with her thumbs — crust crackles, dense brown crumb.
+The hamster chef shows the loaf size with his paws; Dana copies the giant shadow and makes a huge loaf. His eyes widen; he steps back from the lamp toward the wall and the shadow shrinks to a small loaf size. Dana laughs and shapes small round brown loaves with two light pats. Fatfoot says: "على قدّ كفّي." Dana, eyes on the shadow: "أيّ كفّ فيهم؟" Locked-off. Sound: two soft pats.
 ```
 
-### 4.1 · الهلال الشبعان · 00:35–00:41 (144 إطار)
+### 4.1 · الهلال · 00:41–00:47 (144 إطار)
 
-- **المراجع:** IMG_1708, IMG_1705, IMG_1709  ·  **الدقيق:** دقيق المعجنات  ·  **العدسة:** لقطة واحدة متصلة من الظل إلى الواجهة
+- **المراجع:** IMG_1709, IMG_1708, IMG_1705  ·  **الدقيق:** دقيق المعجنات  ·  **العدسة:** متوسطة
 - **الحوار:** —
-- **الصوت:** خشخشة ورق · ضحكة مكتومة من فتفوت
+- **الصوت:** تصفيق ظل صغير · خشخشة
 
 ```
-One continuous shot: starts on the shadow paws closing into a crescent, ends on the readable 'Pastry flour' pack. Dana lifts the pack before Fatfoot points; his tiny finger lands on the empty spot, he looks at his empty paw and smiles proudly. She measures flour into the bowl.
+Dana puts down the cracked wooden spoon and wags her own finger 'no' before the shadow can. The shadow freezes mid-wag, then claps its paws, impressed. On the shelf the tiny hamster chef claps too. Dana lifts the Pastry flour pack, front facing camera, and measures it into a bowl. Locked-off. Sound: tiny applause, paper rustle, a cheeky oud pluck.
 ```
 
-### 4.2 · الهلال الشبعان · 00:41–00:50 (216 إطار)
+### 4.2 · الهلال · 00:47–00:56 (216 إطار)
 
-- **المراجع:** IMG_1709, IMG_1708  ·  **الدقيق:** دقيق المعجنات  ·  **العدسة:** مقرّبة على اليدين والعجين
+- **المراجع:** IMG_1709, IMG_1708  ·  **الدقيق:** دقيق المعجنات  ·  **العدسة:** مقرّبة على اليدين
 - **الحوار:** دانة: «أظنّك شبعت.» / فَتْفوت: «أنا؟»
-- **الصوت:** فرد العجين · ثلاث قرصات على الحافة · فراغ موسيقي قبل «أنا؟»
+- **الصوت:** فرد العجين · ثلاث قرصات · فراغ موسيقي قبل «أنا؟»
 
 ```
-Match cut from the round bowl to rested, rolled dough circles. Dana spoons white cheese in; first fold fails, the crescent gapes overstuffed. On the shelf Fatfoot involuntarily puffs his cheeks. She laughs, removes some filling, seals the crescent with exactly three pinches on the edge. Match cut to the same crescent baked golden with the same three pinch marks. Dough deforms softly under fingertips.
+The overstuffed crescent gapes open; the hamster chef puffs his cheeks without meaning to. Dana says, laughing: "أظنّك شبعت." A beat of silence, then he says with puffed cheeks: "أنا؟" She removes some cheese and seals the crescent edge with exactly three pinches. Slow push-in on the hands. Sound: soft dough, three pinches.
 ```
 
-### 5.1 · انطفأ الشيف · 00:50–00:55 (120 إطار)
+### 5.1 · انطفأ الشيف · 00:56–01:01 (120 إطار)
 
-- **المراجع:** IMG_1709, IMG_1708  ·  **الدقيق:** —  ·  **العدسة:** جانبية: خط المصباح ← فتفوت ← البلاط
+- **المراجع:** IMG_1709, IMG_1708  ·  **الدقيق:** —  ·  **العدسة:** جانبية: مصباح ← فتفوت ← بلاط
 - **الحوار:** —
-- **الصوت:** الموسيقى تنسحب · ينقطع إيقاع الطي
+- **الصوت:** الموسيقى تنسحب
 
 ```
-Side angle showing the lamp, Fatfoot and the tiled wall in one line. Dana, in a quilted oven mitt, places a hot tray of golden cheese crescents on a tall metal cooling rack that sits in the lamp's beam. The tray's edge gradually wipes away the shadow — first the chef-hat silhouette, then the paws. Room lighting stays unchanged; only the lamp is blocked.
+Dana slides the hot tray onto the tall rack; the tray's edge slowly wipes the chef shadow off the wall, hat first, then paws, until the wall is plain. The room light stays the same. Locked-off. The music fades to silence; only a soft oven hum.
 ```
 
-### 5.2 · انطفأ الشيف · 00:55–01:01 (144 إطار)
+### 5.2 · انطفأ الشيف · 01:01–01:07 (144 إطار)
 
-- **المراجع:** IMG_1709  ·  **الدقيق:** —  ·  **العدسة:** قريبة على القفاز ثم تحويل بؤري إلى الفنجان
+- **المراجع:** IMG_1709, SET_A1  ·  **الدقيق:** —  ·  **العدسة:** قريبة على القفاز ثم تحويل بؤري
 - **الحوار:** دانة: «فَتْفوت؟» / فَتْفوت: «مع قهوتك إنتِ… إيش تحبّين؟»
-- **الصوت:** رنّة فنجان حقيقية — يمين الصورة، نفس جهة 2.1
+- **الصوت:** رنّة فنجان حقيقية — يمين
 
 ```
-Close on the oven mitt reaching to move the tray; a real porcelain cup chimes from the hatch side (screen right, same side as before) and focus racks to Hashem's coffee cup on the sill. After Fatfoot's question from behind the tray, Dana lowers her hand from the rack and her eyes search for another flour pack.
+A porcelain cup chimes from the hatch at screen right; focus racks to the coffee cup. Dana calls: "فتفوت؟" From behind the tray the small male voice asks gently: "مع قهوتك إنتِ… إيش تحبّين؟" Dana lowers her hand and her eyes search the table. Sound: real cup chime from the right, silence otherwise.
 ```
 
-### 6.1 · خَتْم دانة · 01:01–01:07 (144 إطار)
+### 6.1 · ختم دانة · 01:07–01:13 (144 إطار)
 
-- **المراجع:** IMG_1709, IMG_1705  ·  **الدقيق:** دقيق فاخر  ·  **العدسة:** متوسطة؛ الواجهة الأمامية مقروءة ثانيتين
-- **الحوار:** دانة: «بسكوت هيل. بس أبغى كل حبّة عليها خَتْم المقهى.»
+- **المراجع:** IMG_1709, IMG_1705  ·  **الدقيق:** دقيق فاخر  ·  **العدسة:** متوسطة؛ الواجهة مقروءة ثانيتين
+- **الحوار:** دانة: «بسكوت هيل… عليه ختم المقهى.»
 - **الصوت:** خشخشة · ملعقة في وعاء
 
 ```
-Dana decides before looking at the shelf: a deliberate pull of the 'Superior flour' pack, front label readable for two seconds. Follow the flour into a bowl of butter and green cardamom; one spoon turn compresses the mixing.
+Dana decides on her own, without looking at the shelf: she pulls the Superior flour pack forward, label facing camera for two seconds, and pours it into the bowl of butter and cardamom; one spoon turn. She says with a smile: "بسكوت هيل… عليه ختم المقهى." Locked-off. Sound: paper rustle, spoon in bowl.
 ```
 
-### 6.2 · خَتْم دانة · 01:07–01:13 (144 إطار)
+### 6.2 · ختم دانة · 01:13–01:19 (144 إطار)
 
-- **المراجع:** IMG_1709  ·  **الدقيق:** دقيق فاخر  ·  **العدسة:** ماكرو على قاع الفنجان
+- **المراجع:** IMG_1709  ·  **الدقيق:** دقيق فاخر  ·  **العدسة:** ماكرو
 - **الحوار:** —
-- **الصوت:** غمس طري مكتوم ×3 — نفس الصوت
+- **الصوت:** غمس طري مكتوم ×3
 
 ```
-Macro: the base of a clean café coffee cup with a raised geometric rosette. Dana presses it into a square of cardamom shortbread dough and lifts it, leaving a crisp flower imprint. Repeat on three consecutive squares, each press by her own hand, same soft muffled sound.
+Macro. Dana presses the cup base into the dough square and lifts it, revealing a crisp rosette imprint; she repeats on the next square, and the next: three presses, same soft muffled sound. Slow slide along the row.
 ```
 
-### 6.3 · خَتْم دانة · 01:13–01:18 (120 إطار)
+### 6.3 · ختم دانة · 01:19–01:24 (120 إطار)
 
 - **المراجع:** IMG_1709, IMG_1708  ·  **الدقيق:** دقيق فاخر  ·  **العدسة:** قطع مطابق نيّئ ← مخبوز
-- **الحوار:** فَتْفوت: «هذي ما علّمتك إيّاها.» / دانة: «ذوقها وبعدين احكم.»
+- **الحوار:** فَتْفوت: «هذي ما علّمتك إيّاها.» / دانة: «هذي… حديثة.»
 - **الصوت:** عودة نغمة العود
 
 ```
-Match cut raw imprint to the same imprint baked golden. Dana lifts the cooled crescent tray off the rack — the lamp beam returns and Fatfoot's shadow reappears, seeing her hold the first cookie. She places one cookie on Fatfoot's tiny plate on his shelf and keeps the long plate for the café.
+Dana lifts the cooled tray away; the lamp beam returns and the chef shadow reappears, staring at her stamped cookie. He says, impressed: "هذي ما علّمتك إيّاها." Dana tilts her head exactly like the chef does and answers: "هذي… حديثة." She places one cookie on his tiny plate on the shelf. Locked-off. Sound: oud returns.
 ```
 
-### 7.1 · الفطور اللي فاز · 01:18–01:25 (168 إطار)
+### 7.1 · الفطور · 01:24–01:31 (168 إطار)
 
-- **المراجع:** IMG_1711, IMG_1710, IMG_1708  ·  **الدقيق:** الثلاثة  ·  **العدسة:** مستوى الصحن — مقرّبات طعام
+- **المراجع:** IMG_1711, IMG_1710, SET_A1  ·  **الدقيق:** الثلاثة  ·  **العدسة:** مستوى الصحن
 - **الحوار:** —
-- **الصوت:** الموسيقى صامتة — قشرة · انفصال الفطيرة · كسرة بسكوت
+- **الصوت:** الموسيقى صامتة — قشرة · انفصال الفطيرة · كسرة
 
 ```
-Plate-level food close-ups at the hatch: Hashem tastes the brown loaf alone, chewing before speaking; he splits a cheese crescent with Um Lin (black embroidered abaya, dark floral shawl, vegetable basket) revealing stretchy white cheese; he snaps a cardamom cookie by his coffee cup, crumbs fall into the saucer. Deep background: Fatfoot on his shelf nibbling crumbs from his own cookie off his neckerchief. Food fills the frame.
+Plate-level food close-ups, no music: Hashem breaks the brown loaf and chews silently; he splits the cheese crescent with Um Lin, white cheese stretching; he snaps the cardamom cookie by his cup, crumbs fall into the saucer. They chew, eyes closing. Slow push-in. Sound: crust crackle, pastry tearing, cookie snap.
 ```
 
-### 7.2 · الفطور اللي فاز · 01:25–01:30 (120 إطار)
+### 7.2 · الفطور · 01:31–01:36 (120 إطار)
 
-- **المراجع:** IMG_1709, IMG_1711, IMG_1708  ·  **الدقيق:** الثلاثة  ·  **العدسة:** قريبة على وجه دانة ← يد هاشم
-- **الحوار:** دانة: «ها… أيّ واحد نكتب؟» / عمّ هاشم: «مين قال لازم أفرّقهم؟»
+- **المراجع:** IMG_1711, IMG_1709, IMG_1705  ·  **الدقيق:** الثلاثة  ·  **العدسة:** قريبة ← متوسطة
+- **الحوار:** عمّ هاشم: «من وين هالطعم؟»
 - **الصوت:** —
 
 ```
-Close on Dana's questioning face, then Hashem's hand gathering one brown loaf, one cheese crescent and one stamped cookie onto a single plate. On the tiles behind Dana her hand's shadow (green sleeve) meets Fatfoot's tiny furry paw's shadow — a high five. Hashem's gaze drifts from the plate to the two shadows.
+Hashem asks, amazed: "من وين هالطعم؟" Dana says nothing: she turns the three flour packs to face him and smiles. Behind her on the tiles, her shadow hand and the little hamster's shadow paw meet in a high five. Locked-off. Sound: a soft clap, a warm oud chord.
 ```
 
-### 7.3 · الفطور اللي فاز · 01:30–01:34 (96 إطار)
+### 7.3 · الفطور · 01:36–01:40 (96 إطار)
 
-- **المراجع:** IMG_1711, IMG_1710  ·  **الدقيق:** —  ·  **العدسة:** مقرّبة على الطبشور ثم متوسطة لأمّ لين
+- **المراجع:** IMG_1711, IMG_1710  ·  **الدقيق:** —  ·  **العدسة:** مقرّبة ← متوسطة
 - **الحوار:** أمّ لين: «أجل لي صحنين.»
 - **الصوت:** جرّة الطبشور الأخيرة
 
 ```
-Chalk tip finishes the last letter; the slot under the board title now reads the dish name (Arabic overlay added in compositing, not generated). Um Lin raises two fingers, face clearly visible, ordering two plates.
+Hashem finishes a chalk stroke on the board; Um Lin raises two fingers, face clearly visible, and says confidently in Saudi Arabic: "أجل لي صحنين." Locked-off. Sound: last chalk scratch, cafe murmur.
 ```
 
-### 8.1 · لكلّ وصفة دقيقها · 01:34–01:38 (96 إطار)
+### 8.1 · لكلّ وصفة دقيقها · 01:40–01:44 (96 إطار)
 
-- **المراجع:** IMG_1705, IMG_1708  ·  **الدقيق:** الثلاثة  ·  **العدسة:** أمامية مستوية 50mm
-- **الحوار:** —
+- **المراجع:** IMG_1705, IMG_1708  ·  **الدقيق:** الثلاثة  ·  **العدسة:** أمامية مستوية
+- **الحوار:** الراوي: «المطاحن الحديثة. لكلّ وصفة دقيقها.»
 - **الصوت:** دقّتا الكف تعودان فوق نغمة عود
 
 ```
-Frontal product shot: three Modern Mills home packs left to right Brown, Superior, Pastry, each with its matching bake in front on a long plate — brown loaf, stamped cardamom cookie, cheese crescent. Matte paper, side morning light, plate rim below the labels. Fatfoot bows with his hat on his shelf in upper negative space; hat shadow never crosses a pack.
+Very slow push-in. On the shelf the hamster chef bows, sweeping his hat; his shadow tips its hat high on the tiles, away from the packs. A narrator's calm voice says in Arabic: "المطاحن الحديثة. لكلّ وصفة دقيقها." Sound: two soft pats, short oud phrase.
 ```
 
-### 8.2 · لكلّ وصفة دقيقها · 01:38–01:42 (96 إطار)
+### 8.2 · لكلّ وصفة دقيقها · 01:44–01:48 (96 إطار)
 
 - **المراجع:** IMG_1705  ·  **الدقيق:** الثلاثة  ·  **العدسة:** ثابت 4 ثوانٍ
-- **الحوار:** الراوي: «المطاحن الحديثة. لكلّ وصفة دقيقها.»
-- **الصوت:** نهاية جملة العود + وقت لقراءة الأسماء
+- **الحوار:** —
+- **الصوت:** نهاية العود
 
 ```
-Locked-off 4-second hold of the product line-up. Tagline added in compositing only.
+(composited end card)
 ```
