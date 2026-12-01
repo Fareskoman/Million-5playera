@@ -67,7 +67,7 @@ shot(id="1.2", scene=1, title="الشقلبة", start=5, end=10, place="رف ف�
      lens="مستوى الرف — دفع بطيء", light="مصباح الرف الدافئ",
      action="نكشف فتفوت الصغير معلّقًا من رباط مريوله بنشّابة مصغّرة أمام المصباح، رجلاه في الهواء. يعدّل قبعته بكبرياء وهو معلّق.",
      sfx="خبطة صغيرة جدًا · ضحكة دانة", panel="A2_S1_Rolling_Pin_Fall", cam=((660, 260, 360), (417, 234, 834)),
-     key=f"{LOOK} Shelf-level medium close-up: {FAT} dangles in the air, his apron tie snagged on a miniature rolling pin lying across the shelf edge, feet kicking, right in front of the glowing old desk lamp; his big shadow on the tiles behind. No text.",
+     key=f"{LOOK} Shelf-level medium close-up: {FAT} hangs in mid-air below the shelf edge, gripping nothing: the back tie of his tiny apron is caught on the handle of a miniature rolling pin lying on the shelf, so he dangles with his feet kicking, right in front of the glowing old desk lamp; his big shadow on the tiles behind. The shelf holds only the lamp, the miniature rolling pin and a small plant. No text.",
      prompt="Slow push-in. The tiny hamster chef dangles from his apron tie, little feet kicking; with great dignity he straightens his chef hat while still hanging, then unhooks himself and lands on the shelf with a tiny bump. He says proudly in Arabic, a slightly high natural male voice: \"هذي شقلبة… حديثة!\" Off-screen a young woman laughs. Sound: tiny bump, playful oud pluck.")
 
 # ============================================================ SCENE 2 — العلبة الفاضية
@@ -76,7 +76,7 @@ shot(id="2.1", scene=2, title="العلبة الفاضية", start=10, end=16, p
      lens="ثنائية عبر الشباك 35mm", light="فجر على خشب الروشان",
      action="هاشم يفتح الشباك، يضع فنجانه ذا القاعدة الهندسية على الحافة (يمين)، ويقلب لوح الطباشير: عنوان وخانة فارغة.",
      sfx="صرير الشباك · طقّة الفنجان يمينًا", panel="A1_S2_Window_Hashem", cam=((300, 200, 600), (417, 234, 834)),
-     key=f"{LOOK} Two-shot through the carved wooden serving hatch: {HASH} behind the sill on the cafe side holding a small chalkboard with one empty chalk-drawn box and no writing; a small white coffee cup with a raised geometric base on the sill at right; brass dallah. Dawn light on roshan woodwork and palms behind him. {DANA} in the foreground. No text.",
+     key=f"{LOOK} Two-shot through the carved wooden serving hatch: {HASH} alone, seen from inside the bakery through the open carved wooden serving hatch, standing on the cafe side behind the sill, holding up a small chalkboard with one empty chalk-drawn box and no writing; a small white coffee cup with a raised geometric base on the sill at right; brass dallah. Dawn light on roshan woodwork and palms behind him. Only Hashem is in frame. No text.",
      prompt="Uncle Hashem sets his coffee cup on the sill, turns the small chalkboard toward Dana and smiles. Slow push-in. He says warmly in Saudi Hijazi Arabic: \"باقي خانة وحدة في لوحة الفطور… إيش نكتب يا دانة؟\" Sound: wooden shutter creak, cup tapped on wood, quiet morning cafe.")
 shot(id="2.2", scene=2, title="العلبة الفاضية", start=16, end=22, place="رف دانة العلوي",
      chars=["دانة", "ظل فتفوت"], flour="—", refs=["IMG_1709", "IMG_1708", "SET_A2"],

@@ -79,7 +79,7 @@ def make_key(sid, st, force=False):
     if os.path.exists(dest) and not force: return
     refs = [k for k in s["refs"] if k in REFS][:6]
     body = None if (st.get(sid, {}).get("key_task") and not force) else {"model": KEY_MODEL, "ratio": "1344:768",
-            "promptText": s["key"] + " Keep every character exactly like the reference images (same face, outfit, colours, proportions). Flour packs must match the reference artwork exactly, letters unchanged." + (" There are NO flour bags, sacks, jars with labels or any packaging anywhere in the frame." if s["flour"] == "—" else " The ONLY packaging in the frame is the Modern Mills packs described; no other bags, sacks or brands.") + " No text, letters or logos anywhere else.",
+            "promptText": s["key"] + " Keep every character exactly like the reference images (same face, outfit, colours, proportions). Flour packs must match the reference artwork exactly, letters unchanged." + (" There are NO flour bags, sacks, jars with labels or any packaging anywhere in the frame." if "pack" not in s["key"].lower() else " The ONLY packaging in the frame is the Modern Mills packs described; no other bags, sacks or brands.") + " No text, letters or logos anywhere else.",
             "referenceImages": [{"uri": data_uri(ref_path(k)), "tag": k.lower().replace("_", "")} for k in refs]}
     tid = st.get(sid, {}).get("key_task") if not force else None
     if not tid:
