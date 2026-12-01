@@ -24,14 +24,16 @@
   "vid_task": "d99a08af-884c-4fc0-a019-a25ef971d215"
  },
  "3.2": {
-  "key_task": "8d1fe416-73a9-4f26-a751-1229d0acda7b"
+  "key_task": "8d1fe416-73a9-4f26-a751-1229d0acda7b",
+  "vid_task": "ecd1b635-4417-4005-a624-b539487a4dcd"
  },
  "4.1": {
   "key_task": "f21f0370-435b-4f4b-bdbb-e67d276bbce5",
   "vid_task": "75696a75-5ed5-43bb-9ffe-f71aa869a708"
  },
  "4.2": {
-  "key_task": "d9f9dddd-d81e-485b-9d00-7f1899f16819"
+  "key_task": "d9f9dddd-d81e-485b-9d00-7f1899f16819",
+  "vid_task": "c49a7179-5f84-431e-90fb-924b0943ee94"
  },
  "5.1": {
   "key_task": "31a1fffe-0795-43e5-9f4e-69cc56405472",
@@ -56,5 +58,11 @@
  },
  "8.1": {
   "vid_task": "aa727161-f693-44dc-a37e-d05a35392cc1"
+ },
+ "6.3": {
+  "vid_task": "7d6a4081-4972-447a-86c9-b4408ccac45a"
+ },
+ "6.2": {
+  "vid_task": "dfb82196-b188-445a-aa14-4b4ec7d8c14c"
  }
 }

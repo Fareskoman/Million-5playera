@@ -1,0 +1,6 @@
+START balance=5025 cap=1300
+6.3: cost=320 balance=4705 total_spent=320 rc=0 ['  saved /home/user/Million-5playera/Futoor_Al_Dhillain/09_Runway/clips/SH6.3.mp4'] 
+3.2: cost=320 balance=4385 total_spent=640 rc=0 ['  saved /home/user/Million-5playera/Futoor_Al_Dhillain/09_Runway/clips/SH3.2.mp4'] 
+4.2: cost=320 balance=4065 total_spent=960 rc=0 ['  saved /home/user/Million-5playera/Futoor_Al_Dhillain/09_Runway/clips/SH4.2.mp4'] 
+6.2: cost=320 balance=3745 total_spent=1280 rc=0 ['  saved /home/user/Million-5playera/Futoor_Al_Dhillain/09_Runway/clips/SH6.2.mp4'] 
+END total_spent=1280
