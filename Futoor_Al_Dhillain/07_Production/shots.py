@@ -61,7 +61,7 @@ shot(id="1.1", scene=1, title="الشقلبة", start=0, end=5, place="مخبز 
      action="ظل شيف ضخم بقبعة طويلة يفرد العجين على البلاط، ودانة تقلّده حركة بحركة. فجأة الظل يتشقلب فوق النشّابة؛ دانة تتوقف وتقاطع ذراعيها.",
      sfx="خشب يدور على خشب", panel="A2_S1_Rolling_Pin_Fall", cam=((640, 120, 380), (560, 170, 560)),
      key=f"{LOOK} Pale blue dawn. Medium shot at shoulder height: {DANA} stands at the worktable on the left rolling dough, facing the tiled wall where a huge shadow of a chef in a tall chef hat rolls dough with a long rolling pin. The lamp is out of frame. No text.",
-     prompt="The giant chef shadow on the tiles rolls dough; Dana copies each stroke with her rolling pin. Suddenly the shadow flips into a full somersault over its rolling pin. Dana stops mid-move, crosses her arms and raises an eyebrow. Locked-off camera. Dana says in light Saudi Hijazi Arabic, amused: \"حتى هذي أسوّيها؟\" Sound: wood rolling on wood, soft playful oud.")
+     prompt="The giant chef shadow on the tiles rolls dough; Dana copies each stroke with her rolling pin. Suddenly the dark silhouette on the wall rotates head-over-heels in one full flip over its shadow rolling pin, then lands upright; it stays a flat shadow the whole time. Dana stops mid-move, crosses her arms and raises an eyebrow. Locked-off camera. Dana says in light Saudi Hijazi Arabic, amused: \"حتى هذي أسوّيها؟\" Sound: wood rolling on wood, soft playful oud.")
 shot(id="1.2", scene=1, title="الشقلبة", start=5, end=10, place="رف فتفوت",
      chars=["فتفوت", "دانة"], flour="—", refs=["IMG_1708", "SET_A2"],
      lens="مستوى الرف — دفع بطيء", light="مصباح الرف الدافئ",
