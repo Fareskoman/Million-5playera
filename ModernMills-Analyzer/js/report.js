@@ -14,7 +14,7 @@
     var m = res.measure.field ? I.fieldLabel(state, res.measure.field.id, lang) : t('rowsWord');
     var title = t('coverTitle') + ': ' + m;
     var range = res.range ? I.fmtRange(res.range.from, res.range.to, lang) : '';
-    var css = B.cssVariables() + '@page{size:A4;margin:16mm 14mm 18mm}*{box-sizing:border-box}' +
+    var css = B.cssVariables() + '@page{size:A4;margin:16mm 14mm 18mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
       'body{margin:0;font-family:' + bodyFont + ';color:' + B.role.body + ';font-size:10.5pt;line-height:' + (rtl ? 1.75 : 1.5) + '}' +
       'h1,h2,h3{font-family:' + headFont + ';color:' + B.role.title + ';margin:0 0 6pt;line-height:1.3}h1{font-size:22pt}h2{font-size:14pt;margin-top:16pt;break-after:avoid;border-bottom:1.5pt solid ' + B.c('gold') + ';padding-bottom:3pt}' +
       '.meta{color:' + B.role.secondary + ';font-size:9.5pt}.head{display:flex;justify-content:space-between;align-items:flex-start;gap:16pt;margin-bottom:10pt}.head img{height:42pt}' +
