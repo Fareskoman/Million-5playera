@@ -9,6 +9,12 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V5 = os.path.join(ROOT, "14_Ramadan_v5"); C = f"{V5}/clips"; A = f"{V5}/audio"; VO = f"{V5}/voices"
+CF = f"{V5}/clips_fixed"  # shots whose AI-misspelled pack labels were corrected (fix_pack_labels.py)
+
+
+def clip(name):
+    fx = f"{CF}/{name}.mp4"
+    return fx if os.path.exists(fx) else f"{C}/{name}.mp4"
 WORK = f"{V5}/work/edit"; OUT = os.path.join(ROOT, "10_Final"); os.makedirs(WORK, exist_ok=True)
 W, H, FPS = 1920, 1080, 24
 AMIRI_B = "/usr/share/fonts/opentype/fonts-hosny-amiri/Amiri-Bold.ttf"
@@ -54,7 +60,7 @@ def text_layer(txt, size, fill, shadow=True):
 
 def endcard(png):
     raw = f"{WORK}/r16_last.png"
-    run(["ffmpeg", "-y", "-v", "error", "-sseof", "-0.1", "-i", f"{C}/R16.mp4", "-frames:v", "1", "-vf", f"scale={W}:{H}", raw])
+    run(["ffmpeg", "-y", "-v", "error", "-sseof", "-0.1", "-i", clip("R16"), "-frames:v", "1", "-vf", f"scale={W}:{H}", raw])
     bg = Image.open(raw).convert("RGBA")
     grad = Image.new("RGBA", (W, H), (0, 0, 0, 0)); g = ImageDraw.Draw(grad)
     for y in range(H):  # dark band at the top for the titles
@@ -68,7 +74,7 @@ def endcard(png):
 
 def endcard_vertical(png):
     raw = f"{WORK}/r16_last.png"
-    run(["ffmpeg", "-y", "-v", "error", "-sseof", "-0.1", "-i", f"{C}/R16.mp4", "-frames:v", "1", "-vf", f"scale={W}:{H}", raw])
+    run(["ffmpeg", "-y", "-v", "error", "-sseof", "-0.1", "-i", clip("R16"), "-frames:v", "1", "-vf", f"scale={W}:{H}", raw])
     fr = Image.open(raw).convert("RGBA").resize((1500, 844), Image.LANCZOS).crop((210, 0, 1290, 844))
     bg = Image.new("RGBA", (1080, 1920), (24, 14, 6, 255)); bg.alpha_composite(fr, (0, 820))
     fade = Image.new("RGBA", (1080, 160), (0, 0, 0, 0)); g = ImageDraw.Draw(fade)
@@ -89,7 +95,7 @@ def seg(name, src, tin, d, keep, out, vertical=False):
         zf = f"scale={ow*2}:-1,zoompan=z='1+0.04*on/{int(d*FPS)}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={int(d*FPS)}:s={ow}x{oh}:fps={FPS}"
         run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-i", png, "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo",
              "-vf", zf, "-frames:v", str(int(d * FPS)), "-t", f"{d}", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16", "-c:a", "aac", "-ar", "48000", "-ac", "2", out]); return d
-    p = f"{C}/{src}.mp4"; d = d or (dur(p) - 0.04)
+    p = clip(src); d = d or (dur(p) - 0.04)
     a = ["-map", "0:v:0"]
     if keep: a += ["-map", "0:a:0", "-af", f"aresample=48000,apad,atrim=0:{d}"]
     else: a = ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-map", "0:v:0", "-map", "1:a:0"]
