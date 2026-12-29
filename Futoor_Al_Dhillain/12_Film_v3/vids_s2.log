@@ -1,1 +1,11 @@
 C03 submitted est={'credits': 272}
+video C03 ok cost=340 total_spent=1088
+C04 submitted est={'credits': 272}
+video C04 ok cost=323 total_spent=1411
+C06 submitted est={'credits': 340}
+video C06 ok cost=340 total_spent=1751
+C21 submitted est={'credits': 272}
+video C21 ok cost=272 total_spent=2023
+C24 submitted est={'credits': 272}
+video C24 ok cost=340 total_spent=2363
+HTTP 400: {"error":"Validation of body failed","issues":[{"code":"too_small","path":["referenceAudio",0,"uri"],"message":"Asset duration must be at least 2 seconds","minimum":2,"type":"number","inclusive":true,"origin":"number"}],"docUrl":"https://docs.dev.runwayml.com/api"}

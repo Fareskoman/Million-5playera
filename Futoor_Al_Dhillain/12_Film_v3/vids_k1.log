@@ -3,3 +3,8 @@ video C02 ok cost=114 total_spent=587
 C05 submitted est={'credits': 51}
 video C05 ok cost=93 total_spent=680
 C07 submitted est={'credits': 68}
+video C07 ok cost=340 total_spent=1020
+C09 submitted est={'credits': 68}
+video C09 ok cost=340 total_spent=1360
+C10 submitted est={'credits': 51}
+video C10 ok cost=935 total_spent=2295

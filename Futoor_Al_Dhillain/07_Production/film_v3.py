@@ -86,7 +86,7 @@ SHOTS = [
  ("C27","K",4,["dana","packs","hash","set"],f"{DANA} turning the three Modern Mills packs to face {HASH}; behind her on the tiles her shadow hand high-fives the tiny hamster's paw shadow.",
   "Dana turns the packs toward Hashem with a smile; behind her the two shadows meet in a high five. Slow arc.",None),
  ("C28","S",3,["uml","set"],f"Medium close-up of {UML} at the cafe hatch raising two fingers.",
-  f"{UML} raises two fingers and speaks the line in the reference audio with exact lip sync, confident neighbourhood warmth. Locked camera.", "16_UmLin.mp3"),
+  f"{UML} raises two fingers and speaks the line in the reference audio with exact lip sync, confident neighbourhood warmth. Locked camera.", "16_UmLin_padded.mp3"),
  ("C29","K",4,["packs","fat","scale","set"],f"Frontal product shot: three Modern Mills packs left to right Brown, Superior, Pastry, each with its bake in front on a long plate (round brown loaf, rosette cookie, half-moon cheese fatayer); high on the shelf tiny {FAT} bowing, the old tin now holding wooden spoons.",
   "Very slow push-in; the hamster sweeps his hat in a bow, his shadow bows high on the tiles away from the packs. Packs stay sharp and still.",None),
  ("C30","K",4,["fat","scale","set"],f"Tiny {FAT} on the worktable holding a tiny coffee cup over a cookie, a mound of flour beside him.",
