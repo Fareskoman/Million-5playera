@@ -1,0 +1,1 @@
+HTTP 400: {"error":"Validation of body failed","issues":[{"code":"too_small","path":["duration"],"message":"Too small: expected number to be >=4","origin":"number","minimum":4,"inclusive":true}],"docUrl":"https://docs.dev.runwayml.com/api"}

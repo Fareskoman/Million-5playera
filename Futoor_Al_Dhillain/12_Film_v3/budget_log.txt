@@ -1,0 +1,41 @@
+C03 = test clip (Dana line 01), cost 272
+key SCALE ok balance=3466
+key C01 ok balance=3459
+key SHADOW ok balance=3445
+key C01 ok balance=3438
+key C02 ok balance=3431
+key C01 ok balance=3417
+key C02 ok balance=3410
+key C03 ok balance=3403
+C01 submitted est={'credits': 68}
+key C02 ok balance=3328
+key C04 ok balance=3321
+key C05 ok balance=3314
+key C06 ok balance=3307
+key C07 ok balance=3300
+key C09 ok balance=3293
+key C10 ok balance=3286
+key C12 ok balance=3279
+C02 submitted est={'credits': 51}
+key C14 ok balance=3221
+key C15 ok balance=3214
+key C16 ok balance=3207
+video C01 ok cost=196 total_spent=545
+key C17 ok balance=3200
+key C18 ok balance=3193
+key C19 ok balance=3186
+key C20 ok balance=3179
+key C21 ok balance=3172
+key C22 ok balance=3165
+key C23 ok balance=3158
+video C02 ok cost=114 total_spent=587
+C05 submitted est={'credits': 51}
+key C24 ok balance=3100
+key C25 ok balance=3093
+key C27 ok balance=3086
+key C28 ok balance=3079
+key C29 ok balance=3072
+video C05 ok cost=93 total_spent=680
+key C30 ok balance=2997
+C07 submitted est={'credits': 68}
+C03 submitted est={'credits': 272}

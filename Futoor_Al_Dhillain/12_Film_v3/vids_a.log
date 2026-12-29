@@ -1,0 +1,3 @@
+C01 submitted est={'credits': 68}
+video C01 ok cost=196 total_spent=545
+HTTP 400: {"error":"Validation of body failed","issues":[{"code":"too_small","path":["duration"],"message":"Too small: expected number to be >=4","origin":"number","minimum":4,"inclusive":true}],"docUrl":"https://docs.dev.runwayml.com/api"}
